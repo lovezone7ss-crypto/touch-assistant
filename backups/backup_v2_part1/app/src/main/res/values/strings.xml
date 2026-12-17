@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Touch AI Assistant</string>
+    <string name="accessibility_service_label">Touch AI Screen Automation</string>
+    <string name="accessibility_service_description">Optional user-approved screen navigation assistant. Never collects screen data silently, never auto-approves permission dialogs, and stops immediately if you touch the screen.</string>
+</resources>

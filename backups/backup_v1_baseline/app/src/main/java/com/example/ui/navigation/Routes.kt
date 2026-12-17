@@ -1,0 +1,26 @@
+package com.example.ui.navigation
+
+object Routes {
+    const val HOME = "home"
+    const val CHAT = "chat"
+    const val VOICE = "voice"
+    const val QUICK_ACTIONS = "quick_actions"
+    const val SEARCH = "search"
+    const val TOOLS = "tools"
+    const val PROVIDERS = "providers"
+    const val MEMORY = "memory"
+    const val PERSONALIZATION = "personalization"
+    const val VOICE_STUDIO = "voice_studio"
+    const val LANGUAGE = "language"
+    const val SECURITY = "security"
+    const val PERMISSIONS = "permissions"
+    const val DEVICE_CONTROL = "device_control"
+    const val AUTOMATION = "automation"
+    const val HISTORY = "history"
+    const val FAVORITES = "favorites"
+    const val SETTINGS = "settings"
+    const val ACCOUNT = "account"
+    const val PRIVACY = "privacy"
+    const val ABOUT = "about"
+    const val CAMERA_TASK = "camera_task"
+}

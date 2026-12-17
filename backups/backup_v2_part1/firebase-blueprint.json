@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Touch AI user account identity and synced assistant preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase UID" },
+        "touchAiId": { "type": "string", "description": "Unique Touch AI Account ID" },
+        "displayName": { "type": "string", "description": "Preferred greeting name" },
+        "email": { "type": "string", "description": "Google account email" },
+        "appLanguage": { "type": "string", "description": "UI language code" },
+        "conversationLanguage": { "type": "string", "description": "Conversation language mode" },
+        "selectedVoiceId": { "type": "string", "description": "Selected Voice Studio profile ID" },
+        "voicePitch": { "type": "number", "description": "TTS pitch multiplier" },
+        "voiceSpeed": { "type": "number", "description": "TTS speed multiplier" },
+        "personalityMode": { "type": "string", "description": "Assistant personality mode" },
+        "regionalStyle": { "type": "string", "description": "Regional speech style" },
+        "customInstructions": { "type": "string", "description": "Custom persona instructions" },
+        "wakeWord": { "type": "string", "description": "Configured wake phrase" },
+        "assistantNickname": { "type": "string", "description": "Assistant nickname" },
+        "idleTimeoutSeconds": { "type": "integer", "description": "Listening idle timeout in seconds" },
+        "syncEnabled": { "type": "boolean", "description": "Whether cloud sync is active" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "touchAiId",
+        "displayName",
+        "appLanguage",
+        "conversationLanguage",
+        "selectedVoiceId",
+        "personalityMode",
+        "wakeWord",
+        "assistantNickname",
+        "idleTimeoutSeconds",
+        "syncEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved personal memory item in Memory Center",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "category": { "type": "string", "description": "Memory category" },
+        "title": { "type": "string", "description": "Short label" },
+        "content": { "type": "string", "description": "Memory detail" },
+        "pinned": { "type": "boolean", "description": "Pinned priority flag" },
+        "source": { "type": "string", "description": "Origin (manual or assistant)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "category", "title", "content", "pinned", "source", "createdAt", "updatedAt"]
+    },
+    "ConversationSession": {
+      "title": "ConversationSession",
+      "description": "Synced conversation summary header",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "title": { "type": "string", "description": "Conversation title" },
+        "language": { "type": "string", "description": "Language code" },
+        "providerUsed": { "type": "string", "description": "Primary AI provider label" },
+        "favorite": { "type": "boolean", "description": "Favorite flag" },
+        "messageCount": { "type": "integer", "description": "Message count" },
+        "lastMessagePreview": { "type": "string", "description": "Latest preview snippet" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "title", "language", "providerUsed", "favorite", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Individual message inside a synced conversation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "conversationId": { "type": "string", "description": "Parent conversation ID" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string", "description": "Message body" },
+        "provider": { "type": "string", "description": "Provider name" },
+        "favorite": { "type": "boolean", "description": "Starred reply" },
+        "searchCitations": { "type": "string", "description": "Optional source summary" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "conversationId", "role", "content", "provider", "favorite", "createdAt"]
+    },
+    "FavoriteEntry": {
+      "title": "FavoriteEntry",
+      "description": "Starred assistant response or saved quick command",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase UID" },
+        "kind": { "type": "string", "enum": ["RESPONSE", "COMMAND"] },
+        "title": { "type": "string", "description": "Title" },
+        "content": { "type": "string", "description": "Response text or command prompt" },
+        "commandAction": { "type": "string", "description": "Optional command payload" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "kind", "title", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and preferences for Touch AI"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-scoped Memory Center items"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationSession" },
+      "description": "User-scoped conversation sessions"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "User-scoped messages inside a conversation"
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/FavoriteEntry" },
+      "description": "User-scoped favorite responses and commands"
+    }
+  }
+}

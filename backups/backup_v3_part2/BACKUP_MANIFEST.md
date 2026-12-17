@@ -1,0 +1,25 @@
+# Touch AI Assistant — Part 2 Backup (`backup_v3_part2`)
+
+- **Backup Location**: `backups/backup_v3_part2/`
+- **Previous Immutable Backups** (unchanged & verified via SHA-256):
+  - `backups/backup_v1_baseline/`
+  - `backups/backup_v2_part1/`
+- **Checksums**: `backups/backup_v3_part2/BACKUP_CHECKSUMS.sha256`
+- **Verified Build & Test Status**:
+  - `compile_applet`: Passed
+  - `./gradlew :app:testDebugUnitTest`: 17 / 17 passed (`ExampleUnitTest` 11/11 + `ExampleRobolectricTest` 6/6)
+  - `./gradlew :app:assembleDebug`: Passed (`app/build/outputs/apk/debug/app-debug.apk`)
+- **Part 2 Changes Included**:
+  - **Voice Studio (`VoiceStudioAndLanguageScreens.kt`)**:
+    - Voice Provider switcher (`Android Device TTS` vs `ElevenLabs Cloud`)
+    - Speaking Speed slider + Pitch slider (hidden when `ElevenLabs Cloud` is active because standard REST synthesis does not support raw pitch control)
+    - Encrypted ElevenLabs BYOK API Key entry (`KeystoreCrypto`), live `GET /v1/voices` validation & auto-matching
+    - All **11 user reference voice cards** (`Bunty`, `ModulatedViraj`, `Justin Time`, `Eve`, `Sam`, `Monika Sogam`, `Mark`, `Jane`, `Hope`, `Jack John`, `GeetBunty`) rendered strictly with **only the voice name**, selection indicator (`RadioButton` + border), and preview/configure (`Play` when configured / `Unavailable` + `Edit` for authorized Voice ID) — zero popularity figures, categories, or descriptive labels
+    - Distinct Android offline Device TTS profiles, 5-language Speech Support inspection & pronunciation triggers (`en`, `bn`, `hi`, `ar`, `es`) with opt-in `allowVoiceLanguageFallback`, and 30s Owner Voice personalization flow
+  - **Real ElevenLabs Client (`ElevenLabsClient.kt`)**:
+    - OkHttp + Moshi client for `/v1/voices` and `/v1/text-to-speech/{voice_id}` (`eleven_multilingual_v2`), explicit 401/403/404/429 HTTP error handling, and real MP3 byte playback via `MediaPlayer` + `AudioFocusRequest` in `VoiceEngine.kt`
+  - **Talk-Over & Live Speech Controls (`ChatAndVoiceScreens.kt`, `VoiceEngine.kt`)**:
+    - `interruptAndStartListening` stops active Android TTS or ElevenLabs `MediaPlayer` immediately and transitions into microphone listening; explicit Stop Speaking / Cancel controls
+  - **Wake Word & Background Hands-Free Assistant (`WakeWordMatcher.kt`, `BackgroundAssistantService.kt`, `BootCompletedReceiver.kt`, `BackgroundAssistantScreen.kt`, `AiOrchestrator.kt`, `AndroidManifest.xml`)**:
+    - Local wake-word matcher (`"Hey Touch"` default + custom phrase) with inline trailing command extraction (e.g., `"Hey Touch, what is 25 multiplied by 4?"` -> `100` offline)
+    - Microphone Foreground Service (`foregroundServiceType="microphone"`), persistent notification with **Pause/Resume** and **Stop Assistant** actions, `PARTIAL_WAKE_LOCK` option for screen-off listening, lock-screen safe utility gating (`SecurityPolicyEngine`), `10s/20s/30s` idle timeout after turn completion, Android 14+ safe `BootCompletedReceiver` tap-to-resume notification, and complete cleanup on `Sign Out & Stop Assistant`

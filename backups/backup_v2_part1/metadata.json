@@ -1,0 +1,6 @@
+{
+  "name": "Touch AI Assistant",
+  "description": "Voice-first intelligent Android personal assistant with animated AI Orb, multi-AI orchestration, personal memory, Voice Studio, safe device automation, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
